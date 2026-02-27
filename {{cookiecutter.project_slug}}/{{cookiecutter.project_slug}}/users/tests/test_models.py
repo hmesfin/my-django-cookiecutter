@@ -1,9 +1,9 @@
 from {{ cookiecutter.project_slug }}.users.models import User
 
 
-def test_user_get_absolute_url(user: User):
+def test_user_str(user: User):
     {%- if cookiecutter.username_type == "email" %}
-    assert user.get_absolute_url() == f"/users/{user.pk}/"
+    assert str(user) == user.email
     {%- else %}
-    assert user.get_absolute_url() == f"/users/{user.username}/"
+    assert str(user) == user.username
     {%- endif %}
