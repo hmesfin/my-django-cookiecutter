@@ -56,7 +56,7 @@ When generating a project, you'll be asked:
 ## Usage
 
 ```bash
-cookiecutter gh:YOUR_USERNAME/my-django-cookiecutter
+cookiecutter gh:hmesfin/my-django-cookiecutter
 ```
 
 Or from a local clone:
