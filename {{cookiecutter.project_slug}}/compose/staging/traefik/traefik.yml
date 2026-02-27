@@ -1,0 +1,73 @@
+log:
+  level: INFO
+
+entryPoints:
+  web:
+    address: ':80'
+    http:
+      redirections:
+        entryPoint:
+          to: web-secure
+
+  web-secure:
+    address: ':443'
+  {%- if cookiecutter.use_celery == 'y' %}
+
+  flower:
+    address: ':5555'
+  {%- endif %}
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: '{{ cookiecutter.email }}'
+      storage: /etc/traefik/acme/acme.json
+      # Use Let's Encrypt staging server for staging environment
+      caServer: https://acme-staging-v02.api.letsencrypt.org/directory
+      httpChallenge:
+        entryPoint: web
+
+http:
+  routers:
+    web-secure-router:
+      rule: 'Host(`staging.{{ cookiecutter.domain_name }}`)'
+      entryPoints:
+        - web-secure
+      middlewares:
+        - csrf
+      service: django
+      tls:
+        certResolver: letsencrypt
+    {%- if cookiecutter.use_celery == 'y' %}
+
+    flower-secure-router:
+      rule: 'Host(`staging.{{ cookiecutter.domain_name }}`)'
+      entryPoints:
+        - flower
+      service: flower
+      tls:
+        certResolver: letsencrypt
+    {%- endif %}
+
+  middlewares:
+    csrf:
+      headers:
+        hostsProxyHeaders: ['X-CSRFToken']
+
+  services:
+    django:
+      loadBalancer:
+        servers:
+          - url: http://django:5000
+    {%- if cookiecutter.use_celery == 'y' %}
+
+    flower:
+      loadBalancer:
+        servers:
+          - url: http://flower:5555
+    {%- endif %}
+
+providers:
+  file:
+    filename: /etc/traefik/traefik.yml
+    watch: true

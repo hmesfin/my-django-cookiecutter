@@ -187,6 +187,18 @@ def set_flags_in_envs(postgres_user, celery_flower_user, debug=False):  # noqa: 
     set_celery_flower_user(production_django_envs_path, value=celery_flower_user)
     set_celery_flower_password(production_django_envs_path, value=DEBUG_VALUE if debug else None)
 
+    staging_django_envs_path = Path(".envs", ".staging", ".django")
+    staging_postgres_envs_path = Path(".envs", ".staging", ".postgres")
+
+    set_django_secret_key(staging_django_envs_path)
+    set_django_admin_url(staging_django_envs_path)
+
+    set_postgres_user(staging_postgres_envs_path, value=postgres_user)
+    set_postgres_password(staging_postgres_envs_path, value=DEBUG_VALUE if debug else None)
+
+    set_celery_flower_user(staging_django_envs_path, value=celery_flower_user)
+    set_celery_flower_password(staging_django_envs_path, value=DEBUG_VALUE if debug else None)
+
 
 def set_flags_in_settings_files():
     set_django_secret_key(Path("config", "settings", "local.py"))
@@ -232,6 +244,7 @@ def main():
     append_to_gitignore_file(".env")
     append_to_gitignore_file(".envs/*")
     append_to_gitignore_file("!.envs/.local/")
+    append_to_gitignore_file("!.envs/.staging/")
 
     if "{{ cookiecutter.use_celery }}".lower() == "n":
         remove_celery_files()
