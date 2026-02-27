@@ -26,12 +26,11 @@ DJANGO_AWS_STORAGE_BUCKET_NAME=
 # Gunicorn
 # ------------------------------------------------------------------------------
 WEB_CONCURRENCY=4
-{% if cookiecutter.use_sentry == 'y' %}
 # Sentry
 # ------------------------------------------------------------------------------
 SENTRY_DSN=
 SENTRY_ENVIRONMENT=staging
-{% endif %}
+
 # Redis
 # ------------------------------------------------------------------------------
 REDIS_URL=redis://redis:6379/0

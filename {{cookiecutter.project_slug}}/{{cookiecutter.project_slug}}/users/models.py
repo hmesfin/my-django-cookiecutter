@@ -1,17 +1,11 @@
-{%- if cookiecutter.username_type == "email" %}
 from typing import ClassVar
 
-{% endif -%}
 from django.contrib.auth.models import AbstractUser
 from django.db.models import CharField
-{%- if cookiecutter.username_type == "email" %}
 from django.db.models import EmailField
-{%- endif %}
 from django.utils.translation import gettext_lazy as _
-{%- if cookiecutter.username_type == "email" %}
 
 from .managers import UserManager
-{%- endif %}
 
 
 class User(AbstractUser):
@@ -23,7 +17,6 @@ class User(AbstractUser):
     name = CharField(_("Name of User"), blank=True, max_length=255)
     first_name = None  # type: ignore[assignment]
     last_name = None  # type: ignore[assignment]
-    {%- if cookiecutter.username_type == "email" %}
     email = EmailField(_("email address"), unique=True)
     username = None  # type: ignore[assignment]
 
@@ -31,4 +24,3 @@ class User(AbstractUser):
     REQUIRED_FIELDS = []
 
     objects: ClassVar[UserManager] = UserManager()
-    {%- endif %}

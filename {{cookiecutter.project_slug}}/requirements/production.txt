@@ -4,9 +4,7 @@
 
 gunicorn==25.1.0  # https://github.com/benoitc/gunicorn
 psycopg[c]==3.3.3  # https://github.com/psycopg/psycopg
-{%- if cookiecutter.use_sentry == "y" %}
 sentry-sdk==2.53.0  # https://github.com/getsentry/sentry-python
-{%- endif %}
 
 # Django
 # ------------------------------------------------------------------------------

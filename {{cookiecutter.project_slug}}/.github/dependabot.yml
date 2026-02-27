@@ -14,7 +14,6 @@ updates:
         patterns:
           - '*'
 
-{%- if cookiecutter.use_docker == 'y' %}
 
   # Enable version updates for Docker
   - package-ecosystem: 'docker'
@@ -45,9 +44,6 @@ updates:
       - 'compose/production/aws/'
       - 'compose/production/postgres/'
       - 'compose/production/traefik/'
-{%- if cookiecutter.cloud_provider == 'None' %}
-      - 'compose/production/nginx/'
-{%- endif %}
     # Every weekday
     schedule:
       interval: 'daily'
@@ -59,8 +55,6 @@ updates:
     # Every weekday
     schedule:
       interval: 'daily'
-
-{%- endif %}
 
   # Enable version updates for Python/uv
   - package-ecosystem: 'uv'
@@ -80,19 +74,3 @@ updates:
           - 'minor'
           - 'patch'
 
-{%- if cookiecutter.frontend_pipeline == 'Gulp' %}
-
-  # Enable version updates for javascript/npm
-  - package-ecosystem: 'npm'
-    # Look for a `packages.json` in the `root` directory
-    directory: '/'
-    # Every weekday
-    schedule:
-      interval: 'daily'
-    groups:
-      javascript:
-        update-types:
-          - 'minor'
-          - 'patch'
-
-{%- endif %}

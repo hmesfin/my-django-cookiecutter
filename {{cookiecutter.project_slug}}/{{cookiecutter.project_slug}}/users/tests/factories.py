@@ -9,9 +9,6 @@ from {{ cookiecutter.project_slug }}.users.models import User
 
 
 class UserFactory(DjangoModelFactory[User]):
-    {%- if cookiecutter.username_type == "username" %}
-    username = Faker("user_name")
-    {%- endif %}
     email = Faker("email")
     name = Faker("name")
 
