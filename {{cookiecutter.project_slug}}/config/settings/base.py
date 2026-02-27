@@ -82,6 +82,7 @@ THIRD_PARTY_APPS = [
 ]
 
 LOCAL_APPS = [
+    "{{ cookiecutter.project_slug }}.core",
     "{{ cookiecutter.project_slug }}.users",
     # Your stuff: custom apps go here
 ]
