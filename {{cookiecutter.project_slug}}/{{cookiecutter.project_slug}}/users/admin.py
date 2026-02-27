@@ -28,7 +28,7 @@ class UserAdmin(auth_admin.UserAdmin):
         ),
         (_("Important dates"), {"fields": ("last_login", "date_joined")}),
     )
-    list_display = ["{{cookiecutter.username_type}}", "name", "is_superuser"]
+    list_display = ["{{cookiecutter._username_type}}", "name", "is_superuser"]
     search_fields = ["name"]
     ordering = ["id"]
     add_fieldsets = (

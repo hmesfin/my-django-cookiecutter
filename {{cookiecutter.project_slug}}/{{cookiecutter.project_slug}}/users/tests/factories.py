@@ -37,4 +37,4 @@ class UserFactory(DjangoModelFactory[User]):
 
     class Meta:
         model = User
-        django_get_or_create = ["{{cookiecutter.username_type}}"]
+        django_get_or_create = ["{{cookiecutter._username_type}}"]

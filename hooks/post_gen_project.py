@@ -25,7 +25,7 @@ DEBUG_VALUE = "debug"
 
 
 def remove_open_source_files():
-    file_names = ["CONTRIBUTORS.txt", "LICENSE"]
+    file_names = ["LICENSE"]
     for file_name in file_names:
         Path(file_name).unlink()
 
@@ -221,7 +221,7 @@ def remove_aws_dockerfile():
 
 
 def main():
-    debug = "{{ cookiecutter.debug }}".lower() == "y"
+    debug = "{{ cookiecutter._debug }}".lower() == "y"
 
     set_flags_in_envs(
         DEBUG_VALUE if debug else generate_random_user(),
@@ -264,7 +264,7 @@ def main():
 def setup_dependencies():
     print("Installing python dependencies using uv...")
 
-    if "{{ cookiecutter.use_docker }}".lower() == "y":
+    if "{{ cookiecutter._use_docker }}".lower() == "y":
         # Build a trimmed down Docker image add dependencies with uv
         uv_docker_image_path = Path("compose/local/uv/Dockerfile")
         uv_image_tag = "cookiecutter-django-uv-runner:latest"
