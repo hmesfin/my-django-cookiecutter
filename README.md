@@ -17,7 +17,7 @@ This fork removes frontend/HTML bloat and hardcodes common API backend choices, 
 | API Docs | drf-spectacular (Swagger + ReDoc) |
 | Filtering | django-filter |
 | Cloud Provider | AWS (S3) |
-| Email | SendGrid via Anymail |
+| Email | AWS SES via Anymail |
 | Mailpit | Always (local dev) |
 | Sentry | Always |
 | Username Type | Email |
