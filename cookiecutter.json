@@ -22,7 +22,7 @@
   "_editor": "None",
   "_use_docker": "y",
   "_cloud_provider": "AWS",
-  "_mail_service": "Sendgrid",
+  "_mail_service": "Amazon SES",
   "_use_async": "y",
   "_use_drf": "y",
   "_frontend_pipeline": "None",
