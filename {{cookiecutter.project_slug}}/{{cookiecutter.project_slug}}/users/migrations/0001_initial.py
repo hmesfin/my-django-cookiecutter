@@ -1,10 +1,9 @@
-import uuid
-
 import django.contrib.auth.models
 import django.utils.timezone
 from django.db import migrations
 from django.db import models
 
+import {{cookiecutter.project_slug}}.core.models
 import {{cookiecutter.project_slug}}.users.models
 
 
@@ -23,7 +22,7 @@ class Migration(migrations.Migration):
         (
           "id",
           models.UUIDField(
-            default=uuid.uuid7,
+            default={{cookiecutter.project_slug}}.core.models.uuid7,
             editable=False,
             primary_key=True,
             serialize=False,
