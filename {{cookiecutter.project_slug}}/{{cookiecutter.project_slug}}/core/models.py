@@ -1,3 +1,5 @@
+import os
+import time
 import uuid
 
 from django.db import models
@@ -6,8 +8,22 @@ from django.utils import timezone
 from .managers import SoftDeleteManager
 
 
+def _uuid7() -> uuid.UUID:
+  """RFC 9562 UUIDv7 (time-ordered). Backport for Python < 3.14."""
+  ms = int(time.time() * 1000)
+  rand = os.urandom(10)
+  data = bytearray(ms.to_bytes(6, "big") + rand)
+  data[6] = (data[6] & 0x0F) | 0x70
+  data[8] = (data[8] & 0x3F) | 0x80
+  return uuid.UUID(bytes=bytes(data))
+
+
+# Python 3.14+ ships uuid.uuid7; fall back to the backport on 3.13.
+uuid7 = getattr(uuid, "uuid7", _uuid7)
+
+
 class UUIDModel(models.Model):
-  id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)
+  id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
 
   class Meta:
     abstract = True

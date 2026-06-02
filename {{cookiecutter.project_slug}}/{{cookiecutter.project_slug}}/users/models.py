@@ -28,3 +28,10 @@ class User(UUIDModel, TimestampedModel, SoftDeleteModel, AbstractUser):
 
   objects: ClassVar[UserManager] = UserManager()
   all_objects: ClassVar[models.Manager] = models.Manager()
+
+  # Declared explicitly: mixing UUIDModel/TimestampedModel/SoftDeleteModel ahead
+  # of AbstractUser means its Meta verbose_name is not inherited, which otherwise
+  # leaves the 0001 migration out of sync with the model (spurious AlterModelOptions).
+  class Meta:
+    verbose_name = _("user")
+    verbose_name_plural = _("users")
